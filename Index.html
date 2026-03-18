@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>PlantCare Calculator</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+    margin: 0;
+}
+
+.container {
+    max-width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+h2 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #43a047, #66bb6a);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to right, #2e7d32, #4caf50);
+}
+
+#result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f1f8e9;
+    border-radius: 12px;
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1b5e20;
+    margin-top: 10px;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌿 PlantCare Calculator</h2>
+<p class="subtitle">Bereken snel de prijs voor jouw plantenservice</p>
+
+<input type="number" id="plants" placeholder="Aantal planten">
+
+<select id="type">
+    <option value="particulier">Particulier</option>
+    <option value="bedrijf">Bedrijf</option>
+</select>
+
+<select id="frequency">
+    <option value="maandelijks">Maandelijks</option>
+    <option value="wekelijks">Wekelijks</option>
+    <option value="vakantie">Vakantie service (eenmalig)</option>
+</select>
+
+<button onclick="calculate()">Bereken prijs</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function calculate() {
+
+    let plants = parseFloat(document.getElementById("plants").value);
+    let type = document.getElementById("type").value;
+    let frequency = document.getElementById("frequency").value;
+
+    if (isNaN(plants) || plants <= 0) {
+        alert("Geef een geldig aantal planten in.");
+        return;
+    }
+
+    let pricePerPlant = (type === "bedrijf") ? 3 : 2;
+    let total = plants * pricePerPlant;
+
+    let description = "";
+
+    if (frequency === "wekelijks") {
+        total *= 4;
+        description = "Wekelijkse service (4x per maand)";
+    } else if (frequency === "maandelijks") {
+        description = "Maandelijkse service (1x per maand)";
+    } else {
+        description = "Eenmalige vakantie-service";
+    }
+
+    total = total.toFixed(2);
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML = `
+        <p><strong>Service:</strong> ${description}</p>
+        <p><strong>Aantal planten:</strong> ${plants}</p>
+        <div class="price">€ ${total}</div>
+    `;
+}
+</script>
+
+</body>
+</html>
